@@ -55,11 +55,12 @@ public class AdminDAO
             System.out.println(rs.getInt(1) + " | " + rs.getString(2));
         }
     }
+    //User History Method
 
     public void viewUserHistory(String username) throws Exception {
 
         String sql =
-        "SELECT p.name, pu.quantity, p.price " +
+        "SELECT p.name, pu.quantity, (p.price * pu.quantity) AS total " +
         "FROM purchase pu " +
         "JOIN product p ON pu.product_id = p.id " +
         "JOIN users u ON pu.user_id = u.id " +
@@ -71,12 +72,17 @@ public class AdminDAO
         ResultSet rs = ps.executeQuery();
 
         System.out.println("===== USER PURCHASE HISTORY =====");
+
         while (rs.next()) {
-            System.out.println(rs.getString(1) + " | " +
-                               rs.getInt(2) + " | " +
-                               rs.getDouble(3));
+
+            System.out.println(
+                rs.getString(1) + " | " +
+                rs.getInt(2) + " | " +
+                rs.getDouble("total")
+            );
         }
     }
+    //update product
 
     public void updateProduct(int id, String name, double price, int quantity) throws Exception {
 
@@ -103,6 +109,7 @@ public class AdminDAO
         ps.executeUpdate();
         System.out.println("Product Deleted Successfully");
     }
+    //Calculate Bill method
 
     public void calculateTotalBill(int userId) throws Exception {
 
@@ -120,7 +127,7 @@ public class AdminDAO
             System.out.println("Total Bill: " + rs.getDouble("total"));
         }
     }
-
+//Total Purchase
     public void totalPurchaseAmount() throws Exception {
 
         String sql =
